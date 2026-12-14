@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FABR | Human by design</title>
+<meta name="description" content="FABR helps New Zealand business owners and leaders build people, teams and businesses that run well. Leadership coaching, people systems, team insights and The Human Card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #2F5D50;
+    --green-dark: #1F3F36;
+    --sage: #C7CDBF;
+    --sage-pale: #DCDED1;
+    --paper: #F7F6F1;
+    --ink: #1E2422;
+    --muted: #5B6661;
+    --radius: 14px;
+    --max: 1120px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Montserrat', system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.65;
+    font-size: 17px;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif; font-weight: 500; line-height: 1.2; }
+  h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); }
+  h2 { font-size: clamp(1.9rem, 3.5vw, 2.6rem); margin-bottom: 16px; }
+  h3 { font-size: 1.35rem; margin-bottom: 8px; }
+  .eyebrow {
+    font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase;
+    font-weight: 600; color: var(--green); margin-bottom: 14px; display: block;
+  }
+  .lead { font-size: 1.15rem; color: var(--muted); max-width: 640px; }
+  section { padding: 96px 0; }
+
+  /* Buttons */
+  .btn {
+    display: inline-block; padding: 14px 28px; border-radius: 999px;
+    font-weight: 600; font-size: 0.95rem; text-decoration: none;
+    transition: transform .15s ease, background .15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: var(--green); color: #fff; }
+  .btn-primary:hover { background: var(--green-dark); }
+  .btn-ghost { border: 1.5px solid var(--green); color: var(--green); }
+  .btn-light { background: var(--paper); color: var(--green-dark); }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(247, 246, 241, 0.92); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--sage-pale);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+  .logo { text-decoration: none; display: flex; flex-direction: column; line-height: 1; }
+  .logo-word { font-weight: 600; letter-spacing: 0.45em; font-size: 1.35rem; color: var(--green-dark); }
+  .logo-tag { font-size: 0.55rem; letter-spacing: 0.32em; color: var(--muted); margin-top: 6px; }
+  .nav-links { display: flex; gap: 32px; align-items: center; list-style: none; }
+  .nav-links a { text-decoration: none; font-size: 0.92rem; font-weight: 500; }
+  .nav-links a:not(.btn):hover { color: var(--green); }
+  .menu-toggle { display: none; background: none; border: 0; font-size: 1.6rem; cursor: pointer; color: var(--green-dark); }
+
+  /* Hero */
+  .hero { padding: 110px 0 100px; }
+  .hero-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; align-items: center; }
+  .hero h1 em { font-style: italic; color: var(--green); }
+  .hero .lead { margin: 24px 0 36px; }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .hero-panel {
+    background: var(--sage-pale); border-radius: 24px; padding: 40px;
+    position: relative; min-height: 380px; display: flex; align-items: flex-end;
+  }
+  .hero-panel::before {
+    content: ""; position: absolute; top: 32px; right: 32px;
+    width: 140px; height: 140px; border-radius: 50%; background: var(--sage);
+  }
+  .hero-panel::after {
+    content: ""; position: absolute; top: 110px; right: 110px;
+    width: 70px; height: 70px; border-radius: 50%; background: var(--green); opacity: .85;
+  }
+  .hero-panel blockquote {
+    font-family: 'Playfair Display', serif; font-size: 1.5rem; line-height: 1.35;
+    color: var(--green-dark); position: relative; z-index: 1;
+  }
+  .hero-panel cite { display: block; margin-top: 14px; font-family: 'Montserrat', sans-serif; font-style: normal; font-size: 0.85rem; color: var(--muted); }
+
+  /* Offers */
+  .offers { background: #fff; }
+  .offers-head { margin-bottom: 48px; }
+  .offer-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .offer {
+    background: var(--paper); border-radius: var(--radius); padding: 36px;
+    border: 1px solid var(--sage-pale); display: flex; flex-direction: column;
+  }
+  .offer .num { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.2em; color: var(--green); margin-bottom: 18px; }
+  .offer p { color: var(--muted); margin-bottom: 18px; }
+  .offer ul { list-style: none; margin-top: auto; }
+  .offer li { padding: 8px 0; border-top: 1px solid var(--sage-pale); font-size: 0.93rem; }
+  .offer li::before { content: "+"; color: var(--green); font-weight: 700; margin-right: 10px; }
+
+  /* Human Card */
+  .human-card { background: var(--green-dark); color: var(--paper); }
+  .human-card .eyebrow { color: var(--sage); }
+  .human-card .lead { color: var(--sage-pale); }
+  .hc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .hc-steps { margin: 32px 0 40px; display: grid; gap: 18px; }
+  .hc-step { display: grid; grid-template-columns: 44px 1fr; gap: 16px; }
+  .hc-step span {
+    width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--sage);
+    display: grid; place-items: center; font-weight: 600; font-size: 0.9rem; color: var(--sage);
+  }
+  .hc-step strong { display: block; font-weight: 600; }
+  .hc-step p { color: var(--sage-pale); font-size: 0.95rem; }
+
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .card { perspective: 1000px; aspect-ratio: 5 / 7; cursor: pointer; }
+  .card-inner {
+    position: relative; width: 100%; height: 100%;
+    transition: transform .6s ease; transform-style: preserve-3d;
+  }
+  .card.flipped .card-inner { transform: rotateY(180deg); }
+  .card-face {
+    position: absolute; inset: 0; backface-visibility: hidden; border-radius: 16px;
+    padding: 22px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .card-front { background: var(--paper); color: var(--ink); }
+  .card-back { background: var(--sage); color: var(--green-dark); transform: rotateY(180deg); }
+  .card-label { font-size: 0.65rem; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 600; opacity: .7; }
+  .card-title { font-family: 'Playfair Display', serif; font-size: 1.7rem; }
+  .card-text { font-size: 0.9rem; }
+  .card-hint { font-size: 0.7rem; opacity: .6; }
+  .cards-note { margin-top: 14px; font-size: 0.85rem; color: var(--sage); text-align: center; }
+
+  /* About */
+  .about-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 64px; align-items: start; }
+  .photo-placeholder {
+    aspect-ratio: 4 / 5; border-radius: 24px; background: var(--sage-pale);
+    display: grid; place-items: center; color: var(--muted); font-size: 0.9rem; text-align: center; padding: 20px;
+  }
+  .about-photo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 20%; border-radius: 24px; }
+  .about p { margin-bottom: 18px; }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px; }
+  .fact { border-top: 2px solid var(--green); padding-top: 14px; }
+  .fact strong { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 500; display: block; color: var(--green-dark); }
+  .fact span { font-size: 0.85rem; color: var(--muted); }
+
+  /* How we work */
+  .how { background: var(--sage-pale); }
+  .how-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 40px; }
+  .how-item h3 { color: var(--green-dark); }
+  .how-item p { color: var(--muted); }
+
+  /* Contact */
+  .contact { text-align: center; }
+  .contact .lead { margin: 0 auto 36px; }
+  .contact-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+  footer { background: var(--green-dark); color: var(--sage-pale); padding: 40px 0; font-size: 0.85rem; }
+  .foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+  footer .logo-word { color: var(--paper); font-size: 1.1rem; }
+  footer .logo-tag { color: var(--sage); }
+
+  /* Mobile */
+  @media (max-width: 860px) {
+    section { padding: 72px 0; }
+    .hero-grid, .hc-grid, .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .offer-grid, .how-grid { grid-template-columns: 1fr; }
+    .hero-panel { min-height: 280px; }
+    .menu-toggle { display: block; }
+    .nav-links {
+      display: none; position: absolute; top: 76px; left: 0; right: 0;
+      flex-direction: column; gap: 0; background: var(--paper); border-bottom: 1px solid var(--sage-pale);
+    }
+    .nav-links.open { display: flex; }
+    .nav-links li { width: 100%; text-align: center; padding: 14px 0; }
+    .facts { grid-template-columns: 1fr 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="FABR home">
+      <span class="logo-word">FABR</span>
+      <span class="logo-tag">HUMAN BY DESIGN</span>
+    </a>
+    <button class="menu-toggle" aria-label="Open menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">&#9776;</button>
+    <ul class="nav-links">
+      <li><a href="#human-card">The Human Card</a></li>
+      <li><a href="#offers">What I offer</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact" class="btn btn-primary">Let's talk</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Leadership · People · Growth</span>
+        <h1>Helping your business run <em>well</em>, not just run hard.</h1>
+        <p class="lead">I work with New Zealand business owners and leaders to build the people, teams and systems that help a business grow with energy, focus and purpose.</p>
+        <div class="hero-actions">
+          <a href="#human-card" class="btn btn-primary">Explore The Human Card</a>
+          <a href="#offers" class="btn btn-ghost">See how I can help</a>
+        </div>
+      </div>
+      <div class="hero-panel">
+        <blockquote>
+          Human work, by design.
+          <cite>Megan Borrie, Founder of FABR</cite>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE HUMAN CARD -->
+  <section class="human-card" id="human-card">
+    <div class="wrap hc-grid">
+      <div>
+        <span class="eyebrow">Signature programme</span>
+        <h2>The Human Card</h2>
+        <p class="lead">A new way to think about your business as a living system: adaptable, creative and always evolving. It takes its cues from nature to help owners move from running hard to running well.</p>
+
+        <div class="hc-steps">
+          <div class="hc-step">
+            <span>1</span>
+            <div><strong>Start with how things are going</strong><p>Each session opens with where your business is at right now.</p></div>
+          </div>
+          <div class="hc-step">
+            <span>2</span>
+            <div><strong>Work through the cards that help</strong><p>Each card shows the default pattern and nature's pattern, with real-world examples.</p></div>
+          </div>
+          <div class="hc-step">
+            <span>3</span>
+            <div><strong>Take action and track the impact</strong><p>Six months of group sessions and one-to-one coaching, with actions you can measure.</p></div>
+          </div>
+        </div>
+
+        <a href="#contact" class="btn btn-light">Ask about the founding cohort</a>
+      </div>
+
+      <div>
+        <div class="cards">
+          <div class="card" onclick="this.classList.toggle('flipped')">
+            <div class="card-inner">
+              <div class="card-face card-front">
+                <span class="card-label">The default</span>
+                <div><div class="card-title">Work</div><p class="card-text">Pushed. Always on, always busy.</p></div>
+                <span class="card-hint">Tap to flip</span>
+              </div>
+              <div class="card-face card-back">
+                <span class="card-label">Nature's pattern</span>
+                <div><div class="card-title">Work</div><p class="card-text">Paced. Effort and rest in rhythm.</p></div>
+                <span class="card-hint">Tap to flip back</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" onclick="this.classList.toggle('flipped')">
+            <div class="card-inner">
+              <div class="card-face card-front">
+                <span class="card-label">The default</span>
+                <div><div class="card-title">Market</div><p class="card-text">Going it alone.</p></div>
+                <span class="card-hint">Tap to flip</span>
+              </div>
+              <div class="card-face card-back">
+                <span class="card-label">Nature's pattern</span>
+                <div><div class="card-title">Market</div><p class="card-text">Working together for shared growth.</p></div>
+                <span class="card-hint">Tap to flip back</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" onclick="this.classList.toggle('flipped')">
+            <div class="card-inner">
+              <div class="card-face card-front">
+                <span class="card-label">Card</span>
+                <div><div class="card-title">Diversity</div><p class="card-text">Niche · People · Income</p></div>
+                <span class="card-hint">Tap to flip</span>
+              </div>
+              <div class="card-face card-back">
+                <span class="card-label">Nature's pattern</span>
+                <div><div class="card-title">Diversity</div><p class="card-text">A business with many strengths is harder to knock over.</p></div>
+                <span class="card-hint">Tap to flip back</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" onclick="this.classList.toggle('flipped')">
+            <div class="card-inner">
+              <div class="card-face card-front">
+                <span class="card-label">Card</span>
+                <div><div class="card-title">Value</div><p class="card-text">Customers · Solutions · Promise</p></div>
+                <span class="card-hint">Tap to flip</span>
+              </div>
+              <div class="card-face card-back">
+                <span class="card-label">Nature's pattern</span>
+                <div><div class="card-title">Value</div><p class="card-text">Give real value and it comes back around.</p></div>
+                <span class="card-hint">Tap to flip back</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="cards-note">A taste of the cards. Tap one to see the shift.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFERS -->
+  <section class="offers" id="offers">
+    <div class="wrap">
+      <div class="offers-head">
+        <span class="eyebrow">What I offer</span>
+        <h2>Practical support for the people side of your business</h2>
+        <p class="lead">Every business is different, so the work starts with a conversation about what is going on for you right now.</p>
+      </div>
+
+      <div class="offer-grid">
+        <article class="offer">
+          <div class="num">01</div>
+          <h3>Leadership coaching</h3>
+          <p>One-to-one and group coaching for owners and leaders who are ready to step up, step back from the tools, or grow something that lasts.</p>
+          <ul>
+            <li>Personal leadership and mindset</li>
+            <li>Leading and coaching your people</li>
+            <li>Leading the business, not just working in it</li>
+          </ul>
+        </article>
+
+        <article class="offer">
+          <div class="num">02</div>
+          <h3>People systems and HR</h3>
+          <p>Clear, simple people foundations that fit the size of your business, so everyone knows what is expected and how things work.</p>
+          <ul>
+            <li>Role descriptions and role clarity</li>
+            <li>Recruitment and onboarding tools</li>
+            <li>Remuneration and incentive frameworks</li>
+          </ul>
+        </article>
+
+        <article class="offer">
+          <div class="num">03</div>
+          <h3>Team insights and strategy</h3>
+          <p>I talk with your team, find out what is really going on, and help you build a plan that people actually get behind.</p>
+          <ul>
+            <li>Confidential team insight interviews</li>
+            <li>Team capacity and structure</li>
+            <li>Co-created team strategy</li>
+          </ul>
+        </article>
+
+        <article class="offer">
+          <div class="num">04</div>
+          <h3>Workshops and facilitation</h3>
+          <p>Engaging sessions that get teams talking, solving problems together and leaving with clear actions.</p>
+          <ul>
+            <li>Leadership development programmes</li>
+            <li>Effective teams and customer experience</li>
+            <li>Planning days and facilitated discussions</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="wrap about-grid">
+      <img class="about-photo" src="images/megan.jpg" alt="Megan Borrie, founder of FABR">
+      <div>
+        <span class="eyebrow">About</span>
+        <h2>Hi, I'm Megan</h2>
+        <p>I have spent more than 20 years working with people and businesses, from leading HR business partnering at Barclays in London to running a healthcare business as General Manager, responsible for strategy, budget and results.</p>
+        <p>Since 2013 I have coached leaders one-to-one and in groups, and facilitated leadership programmes for business owners around New Zealand. I'm based in Hawke's Bay and work with businesses across the country.</p>
+        <p>FABR brings that experience together. I believe businesses grow best when the people in them are supported to bring the best of who they are to work.</p>
+        <div class="facts">
+          <div class="fact"><strong>20+</strong><span>years in people and business</span></div>
+          <div class="fact"><strong>2013</strong><span>coaching leaders since</span></div>
+          <div class="fact"><strong>NZ</strong><span>based in Hawke's Bay</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW I WORK -->
+  <section class="how">
+    <div class="wrap">
+      <span class="eyebrow">How I work</span>
+      <h2>Simple, honest and built around you</h2>
+      <div class="how-grid">
+        <div class="how-item">
+          <h3>Listen first</h3>
+          <p>We start with a conversation about your business, your people and what is keeping you up at night.</p>
+        </div>
+        <div class="how-item">
+          <h3>Fit for your size</h3>
+          <p>No corporate overkill. Tools and plans that suit a small or medium business and actually get used.</p>
+        </div>
+        <div class="how-item">
+          <h3>Clear pricing</h3>
+          <p>Fixed project fees agreed up front, so you know exactly what you are getting.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <span class="eyebrow">Let's talk</span>
+      <h2>How's your business going right now?</h2>
+      <p class="lead">Tell me a bit about where you're at. I'll come back to you to set up a no-obligation chat.</p>
+      <div class="contact-actions">
+        <a href="mailto:megan@borrie.co.nz?subject=Enquiry%20from%20the%20FABR%20website" class="btn btn-primary">Email Megan</a>
+        <a href="https://www.linkedin.com/in/megan-borrie-893b6231/" class="btn btn-ghost" target="_blank" rel="noopener">Connect on LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="logo">
+      <span class="logo-word">FABR</span>
+      <span class="logo-tag">HUMAN BY DESIGN</span>
+    </div>
+    <div>&copy; <span id="year"></span> FABR Limited · Hawke's Bay, New Zealand</div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  document.querySelectorAll('.nav-links a').forEach(function (a) {
+    a.addEventListener('click', function () { document.querySelector('.nav-links').classList.remove('open'); });
+  });
+</script>
+</body>
+</html>
