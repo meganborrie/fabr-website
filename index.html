@@ -196,6 +196,8 @@
   .profile-card a:hover { text-decoration: underline; }
   .about-v2 p { margin-bottom: 18px; }
   @media (max-width: 860px) { .about-v2 { grid-template-columns: 1fr; gap: 32px; } .profile-card { max-width: 320px; } }
+
+  @media (max-width: 480px) { .card-face { padding: 16px; } .card-title { font-size: 1.35rem; } .card-text { font-size: 0.8rem; line-height: 1.45; } .card-label { font-size: 0.58rem; } }
 </style>
 </head>
 <body>
@@ -286,6 +288,36 @@
             <div class="card-inner">
               <div class="card-face card-front">
                 <span class="card-label">The default</span>
+                <div><div class="card-title">Growth</div><p class="card-text">Growth at any cost: more, bigger, faster.</p></div>
+                <span class="card-hint">Tap to flip</span>
+              </div>
+              <div class="card-face card-back">
+                <span class="card-label">Nature's pattern</span>
+                <div><div class="card-title">Growth</div><p class="card-text">Growth in seasons: grow, consolidate, renew.</p></div>
+                <span class="card-hint">Tap to flip back</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" onclick="this.classList.toggle('flipped')">
+            <div class="card-inner">
+              <div class="card-face card-front">
+                <span class="card-label">The default</span>
+                <div><div class="card-title">Value</div><p class="card-text">Competing on price and saying yes to everything.</p></div>
+                <span class="card-hint">Tap to flip</span>
+              </div>
+              <div class="card-face card-back">
+                <span class="card-label">Nature's pattern</span>
+                <div><div class="card-title">Value</div><p class="card-text">Clear on who you serve, what you solve and the promise you keep.</p></div>
+                <span class="card-hint">Tap to flip back</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" onclick="this.classList.toggle('flipped')">
+            <div class="card-inner">
+              <div class="card-face card-front">
+                <span class="card-label">The default</span>
                 <div><div class="card-title">Market</div><p class="card-text">Going it alone.</p></div>
                 <span class="card-hint">Tap to flip</span>
               </div>
@@ -296,38 +328,8 @@
               </div>
             </div>
           </div>
-
-          <div class="card" onclick="this.classList.toggle('flipped')">
-            <div class="card-inner">
-              <div class="card-face card-front">
-                <span class="card-label">Card</span>
-                <div><div class="card-title">Diversity</div><p class="card-text">Niche · People · Income</p></div>
-                <span class="card-hint">Tap to flip</span>
-              </div>
-              <div class="card-face card-back">
-                <span class="card-label">Nature's pattern</span>
-                <div><div class="card-title">Diversity</div><p class="card-text">A business with many strengths is harder to knock over.</p></div>
-                <span class="card-hint">Tap to flip back</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="card" onclick="this.classList.toggle('flipped')">
-            <div class="card-inner">
-              <div class="card-face card-front">
-                <span class="card-label">Card</span>
-                <div><div class="card-title">Value</div><p class="card-text">Customers · Solutions · Promise</p></div>
-                <span class="card-hint">Tap to flip</span>
-              </div>
-              <div class="card-face card-back">
-                <span class="card-label">Nature's pattern</span>
-                <div><div class="card-title">Value</div><p class="card-text">Give real value and it comes back around.</p></div>
-                <span class="card-hint">Tap to flip back</span>
-              </div>
-            </div>
-          </div>
         </div>
-        <p class="cards-note">A taste of the cards. Tap one to see the shift.</p>
+        <p class="cards-note">Every card shifts how you think about your business. Tap one to see the shift.</p>
       </div>
     </div>
   </section>
